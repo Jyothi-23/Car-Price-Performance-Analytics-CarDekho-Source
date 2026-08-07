@@ -1,0 +1,66 @@
+Queries Used:-
+1)Total Cars
+SELECT COUNT(*) AS Total_Cars
+FROM car_prices;
+
+2)Avg Selling Price
+SELECT ROUND(AVG(Price), 2) AS Average_Price
+FROM car_prices;
+
+3)Highest & Lowest Car
+SELECT
+    MAX(Price) AS Highest_Price,
+    MIN(Price) AS Lowest_Price
+FROM car_prices;
+
+4)No.Of Cars and Fuel type
+SELECT Fuel_Type, COUNT(*) AS Total_Cars
+FROM car_prices
+GROUP BY Fuel_Type
+ORDER BY Total_Cars DESC;
+
+5)No.of Cars and Body Type
+SELECT Body_Type, COUNT(*) AS Total_Cars
+FROM car_prices
+GROUP BY Body_Type
+ORDER BY Total_Cars DESC;
+
+6)Avg Price by Fuel Type
+SELECT Fuel_Type,
+       ROUND(AVG(Price),2) AS Avg_Price
+FROM car_prices
+GROUP BY Fuel_Type
+ORDER BY Avg_Price DESC;
+
+7)Top 10 Cars
+SELECT Car_Model, Price
+FROM car_prices
+ORDER BY Price DESC
+LIMIT 10;
+
+8)Avg Price of car by City
+SELECT City,
+       ROUND(AVG(Price),2) AS Avg_Price
+FROM car_prices
+GROUP BY City
+ORDER BY Avg_Price DESC;
+
+9)Avg Mileage By Fuel Type
+SELECT Fuel_Type,
+       ROUND(AVG(Mileage),2) AS Avg_Mileage
+FROM car_prices
+GROUP BY Fuel_Type;
+
+10)Avg km driven by Owners
+SELECT Ownership,
+       ROUND(AVG(Kilometers_Driven),0) AS Avg_KM
+FROM car_prices
+GROUP BY Ownership
+ORDER BY Avg_KM DESC;
+
+11)Avg Price by Reg Year
+SELECT Registration_Year,
+       ROUND(AVG(Price),2) AS Avg_Price
+FROM car_prices
+GROUP BY Registration_Year
+ORDER BY Registration_Year;
